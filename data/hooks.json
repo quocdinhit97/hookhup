@@ -1,0 +1,58 @@
+{
+  "hooks": [
+    {
+      "id": "1",
+      "name": "claude-code-hooks-mastery",
+      "description": "Comprehensive guide and examples for mastering all 8 Claude Code hook lifecycle events with embedded dependency declarations",
+      "category": "code-quality",
+      "repoUrl": "https://github.com/disler/claude-code-hooks-mastery",
+      "repoOwner": "disler",
+      "language": "Python"
+    },
+    {
+      "id": "2",
+      "name": "claude-hooks",
+      "description": "TypeScript-powered hook system with full type safety, auto-completion, and strongly-typed payloads for Claude Code",
+      "category": "utilities",
+      "repoUrl": "https://github.com/johnlindquist/claude-hooks",
+      "repoOwner": "johnlindquist",
+      "language": "TypeScript"
+    },
+    {
+      "id": "3",
+      "name": "claude-code-hooks-multi-agent-observability",
+      "description": "Real-time monitoring for Claude Code agents through simple hook event tracking with absolute path support",
+      "category": "observability",
+      "repoUrl": "https://github.com/disler/claude-code-hooks-multi-agent-observability",
+      "repoOwner": "disler",
+      "language": "Python"
+    },
+    {
+      "id": "4",
+      "name": "claudekit",
+      "description": "A toolkit of custom commands, hooks, and utilities featuring automatic thinking-level enhancements without manual prompt engineering",
+      "category": "ai-enhancement",
+      "repoUrl": "https://github.com/carlrannaberg/claudekit",
+      "repoOwner": "carlrannaberg",
+      "language": "Python"
+    },
+    {
+      "id": "5",
+      "name": "claude-hooks",
+      "description": "Lightweight Python-based hook system providing automatic validation, quality checks, and notifications during Claude Code sessions",
+      "category": "code-quality",
+      "repoUrl": "https://github.com/decider/claude-hooks",
+      "repoOwner": "decider",
+      "language": "Python"
+    },
+    {
+      "id": "6",
+      "name": "awesome-claude-code",
+      "description": "Curated collection of awesome commands, hooks, files, and workflows for Claude Code covering specialized tasks",
+      "category": "utilities",
+      "repoUrl": "https://github.com/hesreallyhim/awesome-claude-code",
+      "repoOwner": "hesreallyhim",
+      "language": "Multiple"
+    }
+  ]
+}
