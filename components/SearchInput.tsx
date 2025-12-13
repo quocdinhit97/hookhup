@@ -13,10 +13,10 @@ export function SearchInput({ value, onChange }: SearchInputProps) {
         placeholder="Search hooks by name or description..."
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full px-4 py-3 pl-11 rounded-lg border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-950 text-gray-900 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-gray-400 dark:focus:ring-gray-600 focus:border-transparent transition-all"
+        className="w-full px-4 py-3.5 pl-12 rounded-xl border border-border bg-surface text-foreground placeholder-muted focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent transition-all shadow-sm"
       />
       <svg
-        className="absolute left-3.5 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400"
+        className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted"
         fill="none"
         stroke="currentColor"
         viewBox="0 0 24 24"

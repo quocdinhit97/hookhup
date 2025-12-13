@@ -4,6 +4,7 @@ import { useState, useMemo } from "react";
 import { HookCard } from "@/components/HookCard";
 import { SearchInput } from "@/components/SearchInput";
 import { CategoryFilter } from "@/components/CategoryFilter";
+import { Logo } from "@/components/Logo";
 import { Category, Hook } from "@/types/hook";
 import hooksData from "@/data/hooks.json";
 
@@ -35,21 +36,29 @@ export default function Home() {
   }, [searchQuery, selectedCategory]);
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-black">
+    <div className="min-h-screen bg-background">
       {/* Hero Section */}
-      <header className="border-b border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-950">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center">
-          <h1 className="text-5xl font-bold text-gray-900 dark:text-gray-100 mb-4">
+      <header className="border-b border-border bg-surface">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
+          <div className="mb-8 flex justify-center">
+            <Logo />
+          </div>
+          <div className="mb-6">
+            <div className="inline-block px-4 py-1.5 bg-accent-light rounded-full mb-6">
+              <span className="text-sm font-medium text-accent">Claude Code Ecosystem</span>
+            </div>
+          </div>
+          <h1 className="text-6xl font-bold text-foreground mb-6 tracking-tight">
             Discover Claude Hooks
           </h1>
-          <p className="text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-            Browse open source hooks to customize your Claude Code workflow
+          <p className="text-xl text-muted max-w-2xl mx-auto leading-relaxed">
+            Browse and explore open source hooks to customize and enhance your Claude Code workflow
           </p>
         </div>
       </header>
 
       {/* Main Content */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         {/* Filters Section */}
         <div className="space-y-6 mb-12">
           <SearchInput value={searchQuery} onChange={setSearchQuery} />
@@ -60,8 +69,8 @@ export default function Home() {
         </div>
 
         {/* Results Count */}
-        <div className="mb-6">
-          <p className="text-sm text-gray-600 dark:text-gray-400">
+        <div className="mb-8">
+          <p className="text-sm font-medium text-muted">
             {filteredHooks.length}{" "}
             {filteredHooks.length === 1 ? "hook" : "hooks"} found
           </p>
@@ -75,8 +84,8 @@ export default function Home() {
             ))}
           </div>
         ) : (
-          <div className="text-center py-12">
-            <p className="text-gray-500 dark:text-gray-500">
+          <div className="text-center py-20">
+            <p className="text-muted text-lg">
               No hooks found matching your criteria
             </p>
           </div>

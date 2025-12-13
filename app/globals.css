@@ -1,26 +1,67 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Anthropic Official Brand Colors */
+  --background: #faf9f5;     /* Light - official Anthropic light background */
+  --surface: #FFFFFF;
+  --foreground: #141413;     /* Dark - official Anthropic dark text */
+  --muted: #b0aea5;          /* Mid Gray - official Anthropic secondary */
+  --border: #e8e6dc;         /* Light Gray - official Anthropic subtle backgrounds */
+
+  /* Anthropic Official Accent Colors */
+  --accent: #d97757;         /* Orange - official Anthropic primary accent */
+  --accent-hover: #c06647;
+  --accent-light: #f5ebe8;
+
+  /* Anthropic Official Secondary Accents */
+  --secondary: #6a9bcc;      /* Blue - official Anthropic secondary accent */
+  --success: #788c5d;        /* Green - official Anthropic tertiary accent */
+  --warning: #d97757;        /* Using orange for warnings */
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-light: var(--accent-light);
+  --color-secondary: var(--secondary);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --font-sans: var(--font-poppins);
+  --font-serif: var(--font-lora);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    /* Dark mode with Anthropic official dark color */
+    --background: #141413;   /* Official Anthropic dark */
+    --surface: #1f1e1d;
+    --foreground: #faf9f5;   /* Official Anthropic light */
+    --muted: #b0aea5;        /* Official Anthropic mid gray */
+    --border: #3a3734;
+
+    --accent: #d97757;       /* Official Anthropic orange */
+    --accent-hover: #e88768;
+    --accent-light: #2d2320;
+
+    --secondary: #6a9bcc;    /* Official Anthropic blue */
+    --success: #788c5d;      /* Official Anthropic green */
+    --warning: #d97757;
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  /* Lora for body text as per Anthropic brand guidelines */
+  font-family: var(--font-lora), Georgia, serif;
+}
+
+/* Poppins for headings as per Anthropic brand guidelines */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-poppins), Arial, sans-serif;
 }

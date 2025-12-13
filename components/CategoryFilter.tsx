@@ -23,15 +23,15 @@ export function CategoryFilter({
   onChange,
 }: CategoryFilterProps) {
   return (
-    <div className="flex flex-wrap gap-2">
+    <div className="flex flex-wrap gap-3">
       {categories.map((category) => (
         <button
           key={category.value}
           onClick={() => onChange(category.value)}
-          className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
+          className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all ${
             selectedCategory === category.value
-              ? "bg-gray-900 dark:bg-gray-100 text-white dark:text-gray-900"
-              : "bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700"
+              ? "bg-accent text-white shadow-md shadow-accent/20"
+              : "bg-surface border border-border text-foreground hover:border-accent/40 hover:bg-accent-light/50"
           }`}
         >
           {category.label}

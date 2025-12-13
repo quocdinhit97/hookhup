@@ -9,7 +9,16 @@
       "mcp__playwright__browser_navigate",
       "mcp__playwright__browser_click",
       "mcp__playwright__browser_type",
-      "mcp__playwright__browser_close"
+      "mcp__playwright__browser_close",
+      "mcp__context7__resolve-library-id",
+      "mcp__context7__get-library-docs",
+      "Bash(tasklist:*)",
+      "Bash(findstr:*)",
+      "Bash(netstat:*)",
+      "Bash(start http://localhost:3000)",
+      "Skill(example-skills:brand-guidelines)",
+      "Skill(git-pushing)",
+      "Bash(bash:*)"
     ]
   }
 }

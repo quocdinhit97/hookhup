@@ -72,3 +72,4 @@ hookhup/
 - Pages are Server Components by default
 - Use `"use client"` directive when client-side interactivity is needed
 - Metadata is exported from layouts and pages for SEO
+- every time i ask about nextjs i want you to use the context7 MCP
