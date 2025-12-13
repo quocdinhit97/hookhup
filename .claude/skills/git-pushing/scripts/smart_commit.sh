@@ -76,28 +76,38 @@ determine_scope() {
 
 # Generate commit message if not provided
 if [ -z "$1" ]; then
-    COMMIT_TYPE=$(determine_commit_type "$STAGED_FILES")
-    SCOPE=$(determine_scope "$STAGED_FILES")
+    info "Generating pirate commit message using Claude Code CLI..."
 
-    # Count files changed
-    NUM_FILES=$(echo "$STAGED_FILES" | wc -l | xargs)
+    # Get detailed change information
+    CHANGE_SUMMARY=$(git diff --cached --stat)
 
-    # Generate description based on changes
-    if [ "$COMMIT_TYPE" = "docs" ]; then
-        DESCRIPTION="update documentation"
-    elif [ "$COMMIT_TYPE" = "test" ]; then
-        DESCRIPTION="update tests"
-    elif [ "$COMMIT_TYPE" = "chore" ]; then
-        DESCRIPTION="update dependencies"
-    else
-        DESCRIPTION="update $NUM_FILES file(s)"
-    fi
+    # Use Claude Code CLI to generate a pirate-style commit message
+    COMMIT_MSG=$(claude "Generate a git commit message like a pirate based on these changes. Keep it concise (one line, max 72 characters). Use conventional commit format but with pirate language (e.g., 'feat(treasure): plunder new booty' or 'fix(ship): patch the leaky hull'). Changes:\n\n$CHANGE_SUMMARY" 2>/dev/null || echo "")
 
-    # Build commit message
-    if [ -n "$SCOPE" ]; then
-        COMMIT_MSG="${COMMIT_TYPE}(${SCOPE}): ${DESCRIPTION}"
-    else
-        COMMIT_MSG="${COMMIT_TYPE}: ${DESCRIPTION}"
+    # Fallback to default generation if Claude CLI fails
+    if [ -z "$COMMIT_MSG" ]; then
+        warn "Claude CLI not available, using default pirate message..."
+        COMMIT_TYPE=$(determine_commit_type "$STAGED_FILES")
+        SCOPE=$(determine_scope "$STAGED_FILES")
+
+        # Pirate-themed descriptions
+        if [ "$COMMIT_TYPE" = "docs" ]; then
+            DESCRIPTION="update the ship's log"
+        elif [ "$COMMIT_TYPE" = "test" ]; then
+            DESCRIPTION="test the cannons"
+        elif [ "$COMMIT_TYPE" = "chore" ]; then
+            DESCRIPTION="swab the deck"
+        elif [ "$COMMIT_TYPE" = "fix" ]; then
+            DESCRIPTION="patch the hull"
+        else
+            DESCRIPTION="plunder new treasure"
+        fi
+
+        if [ -n "$SCOPE" ]; then
+            COMMIT_MSG="${COMMIT_TYPE}(${SCOPE}): ${DESCRIPTION}, arr!"
+        else
+            COMMIT_MSG="${COMMIT_TYPE}: ${DESCRIPTION}, arr!"
+        fi
     fi
 
     info "Generated commit message: $COMMIT_MSG"
